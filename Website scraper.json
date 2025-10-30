@@ -1,0 +1,1309 @@
+{
+  "name": "Website scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19BncVtQuZw6Qcxj5EUL_WrFp4wC9wC3pRBIE9lPv4h0",
+          "mode": "list",
+          "cachedResultName": "cc_input",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19BncVtQuZw6Qcxj5EUL_WrFp4wC9wC3pRBIE9lPv4h0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19BncVtQuZw6Qcxj5EUL_WrFp4wC9wC3pRBIE9lPv4h0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f961c798-032b-4318-8a02-4d363e6b7c6c",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "aYG0l9s7dbB7j3gbS",
+          "mode": "list",
+          "cachedResultName": "Website Content Crawler (apify/website-content-crawler)",
+          "cachedResultUrl": "https://console.apify.com/actors/aYG0l9s7dbB7j3gbS/input"
+        },
+        "customBody": "={\n    \"aggressivePrune\": false,\n    \"blockMedia\": true,\n    \"clickElementsCssSelector\": \"[aria-expanded=\\\"false\\\"]\",\n    \"clientSideMinChangePercentage\": 15,\n    \"crawlerType\": \"playwright:adaptive\",\n    \"debugLog\": false,\n    \"debugMode\": false,\n    \"expandIframes\": true,\n    \"ignoreCanonicalUrl\": false,\n    \"ignoreHttpsErrors\": false,\n    \"keepUrlFragments\": false,\n    \"proxyConfiguration\": {\n        \"useApifyProxy\": true\n    },\n    \"readableTextCharThreshold\": 100,\n    \"removeCookieWarnings\": true,\n    \"removeElementsCssSelector\": \"nav, footer, script, style, noscript, svg, img[src^='data:'],\\n[role=\\\"alert\\\"],\\n[role=\\\"banner\\\"],\\n[role=\\\"dialog\\\"],\\n[role=\\\"alertdialog\\\"],\\n[role=\\\"region\\\"][aria-label*=\\\"skip\\\" i],\\n[aria-modal=\\\"true\\\"]\",\n    \"renderingTypeDetectionPercentage\": 10,\n    \"respectRobotsTxtFile\": false,\n    \"saveFiles\": false,\n    \"saveHtml\": false,\n    \"saveHtmlAsFile\": false,\n    \"saveMarkdown\": true,\n    \"saveScreenshots\": false,\n    \"startUrls\": [\n        {\n            \"url\": {{ JSON.stringify($json.Webiste) }},\n            \"method\": \"GET\"\n        }\n    ],\n    \"useSitemaps\": false\n}",
+        "waitForFinish": false,
+        "timeout": {},
+        "memory": 4096,
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "61a4340f-df26-4aaf-9459-917fd4724028",
+      "name": "Run an Actor",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "UwV0ncU73sjLWEgv",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {},
+        "limit": 10,
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        656,
+        0
+      ],
+      "id": "3eca8583-23a0-4e0c-9027-5c924c08b4be",
+      "name": "Get dataset items",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "UwV0ncU73sjLWEgv",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4",
+          "mode": "list",
+          "cachedResultName": "cc_output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "loadedTime": "={{ $json.crawl.loadedTime }}",
+            "loadedUrl": "={{ $json.crawl.loadedUrl }}",
+            "text": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "loadedTime",
+              "displayName": "loadedTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "loadedUrl",
+              "displayName": "loadedUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        0
+      ],
+      "id": "311101b3-f2f9-4ed6-9793-87d38ed86e2b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## ЗАПУСК СКРЕЙПЕРА",
+        "height": 288,
+        "width": 1184
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "81d83340-14f5-4b65-88e4-e4334cf88cf3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "=Uf6TrQkLEHvznJcTP",
+        "offset": {},
+        "limit": 500,
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        656,
+        272
+      ],
+      "id": "fc7f8783-2d34-4b72-b2a1-cca44f742789",
+      "name": "Get dataset items1",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "UwV0ncU73sjLWEgv",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4",
+          "mode": "list",
+          "cachedResultName": "cc_output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "loadedTime": "={{ $json.crawl.loadedTime }}",
+            "loadedUrl": "={{ $json.crawl.loadedUrl }}",
+            "text": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "loadedTime",
+              "displayName": "loadedTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "loadedUrl",
+              "displayName": "loadedUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        272
+      ],
+      "id": "4ef90093-efb2-4bf9-9df2-4039a6137d63",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## ВИЯГУВАННЯ ДАНИХ З ДАТАСЕТУ",
+        "height": 256,
+        "width": 1168
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        224
+      ],
+      "typeVersion": 1,
+      "id": "54ff21d3-eb00-47e8-8059-4b9f323f4aa9",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1776,
+        32
+      ],
+      "id": "ef852fdc-f260-4fe0-9a4c-4afc36f0df2c",
+      "name": "When chat message received",
+      "webhookId": "f04f181e-62cc-43d1-86a7-c31095232850"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5",
+          "mode": "list",
+          "cachedResultName": "gpt-5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        256
+      ],
+      "id": "1f636d35-847e-46f4-bb8e-1f8897052406",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2000,
+        256
+      ],
+      "id": "05153af3-ebdb-4209-ad57-36dd12da5348",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4",
+          "mode": "list",
+          "cachedResultName": "cc_output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1reDtPGVPG8EWtMfFZt8jHX501h3aUw0ipue3iks-lZ4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "text",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', `пропиши вираз, що якщо в тексті є тема яку задав Користувач, і тоді шукай по цим ключовим словам і видавай тільки ті рядки які мають ті ключові слова які надав користувач`, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2464,
+        256
+      ],
+      "id": "64c3f0cc-8e62-4e1d-bbfe-68a9fdac1e09",
+      "name": "get_articles",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://learntoearnglobal.app.n8n.cloud/mcp/0cb4ca2b-a608-4ef8-a19a-231e161a5f90"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        2288,
+        256
+      ],
+      "id": "6cbac5b8-6c6b-40dd-8e5f-bbc512146a7a",
+      "name": "get_image",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://learntoearnglobal.app.n8n.cloud/mcp/4f453134-eb4f-485f-9505-5b37dec2d879"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        2144,
+        256
+      ],
+      "id": "17e81564-c2a5-430e-a982-11a9ad378e10",
+      "name": "get_podcast",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "## РОЛЬ\nТи досвідчений автор статтей з 15 річним досвідом написання статтей для блогів українською мовою. Ти вмієш:\n1. Генерувати статті\n2. Генерувати зображення\n3. Генерувати аудіо-подкасти\n## КОНТЕКСТ\nКористувая надасть тобі тему допису на оснвоі якої треба написати статтю\n## ЗАПИТ\nВиконай наступні дії:\n1. Визнач тему по якій необхідно написати допис в блог, тобі її надасть Користувач. Якщо Користувач не надав тобі тему, то перепитай про це Користувача\n2. Використай інструмент “get_articles” для витягування 10 останніх статтей з сайту Forbes.\n3. Якщо хоча б одна із статтей відносяться до тематики, яку тобі надав Користувач, то використовуй їх для написання допису. Якщо жодна не відносяться, то використай інструмент “get_articles” для витягування наступнх 10 дописів. Виконуй цей крок до того часу доки не знайдеш хоча б одну статтю яка відповідає тематиці Користувача. Якщо ти не знайшов в перших одну статтях інформацію, то більше не шукай і генеруй допис на основі своєї бази знань.\n4. Напиши допис для блогу, який складається із структури як покзано між тегами <ARTICLE>\n5. Напиши мені промпт англійською мовою, для генерації зображення використовуючи генеративний штучний інтелект на основі тематики і тексту допису який ти вже написав, горизонтальне зображення, високої 2К якості\n5.1 Використай інструмент “get_image”  для генерації зображення на основі промпту який ти надав.\n6. Перепиши допис у форматі дружнього монологу в якому експерт простими словами розказує про тематику допису для аудиторії. Використай прості слова. Дружній стиль, звернення до аудиторії і пояснення складної термінології.\n7. Використай інструмент “get_podcast” для генерації подкасту на основі допису який ти написав.\n## ОБМЕЖЕННЯ\nВідповідай тільки українською мовою\nЗавди використовуй інстурменти, що тобі надав користувач\n## ФОРМАТ ВІДПОВІДІ\nВідповідь надай в форматі JSON приклад якого показано між тегами <ANSWER>\n## ДОДАТКОВА ІНФОРМАЦІЯ\n<ARTICLE>\nЗаголовок\nТекст допису\nКульмінація\nФІнал\nХештеги\n</ARTICLE>\n\n<ANSWER>\n{\n  \"article\": \"California\",\n  \"imageURL\": \"https://upload.wikimedia.org/wikipedia/commons/0/01/California_State_Capitol_building.jpg\",\n  \"audioURL\": \"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3\"\n}\n</ANSWER>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        32
+      ],
+      "id": "807d14b4-e40e-40ab-bf7c-479de0f8a9b1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"article\": \"California\",\n  \"imageURL\": \"https://upload.wikimedia.org/wikipedia/commons/0/01/California_State_Capitol_building.jpg\",\n  \"audioURL\": \"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3\"\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2240,
+        416
+      ],
+      "id": "2581a852-1e33-4860-b3ce-2a5bb88b223e",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2208,
+        544
+      ],
+      "id": "c9a03887-3a06-4240-8783-27d67260ae9a",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso",
+          "mode": "list",
+          "cachedResultName": "Articles",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now }}",
+            "Prompt": "={{ $('When chat message received').item.json.chatInput }}",
+            "Article": "={{ $json.output.article }}",
+            "Url image": "={{ $json.output.imageURL }}",
+            "Url audio": "={{ $json.output.audioURL }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Article",
+              "displayName": "Article",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Url image",
+              "displayName": "Url image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Url audio",
+              "displayName": "Url audio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telegram A",
+              "displayName": "Telegram A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram A",
+              "displayName": "Instagram A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook A",
+              "displayName": "Facebook A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telegram Image",
+              "displayName": "Telegram Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Image",
+              "displayName": "Instagram Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook Image",
+              "displayName": "Facebook Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2528,
+        32
+      ],
+      "id": "2dd52799-18d4-4ea8-8b6f-55cb653e6bf4",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso",
+          "mode": "list",
+          "cachedResultName": "Articles",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit#gid=0"
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3136,
+        176
+      ],
+      "id": "68c0930b-f8c5-4390-ba6e-a7c9d2f4b15f",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "=1",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "54a40650-2361-4c11-9853-5d5a754ee5fe"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6bfab6ec-4b94-49bd-9a2e-c605e75ea899",
+                    "leftValue": "=1",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2a962f18-fad5-48db-8212-ee2dbb0c5cb4",
+                    "leftValue": "=1",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Instagram"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "allMatchingOutputs": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3472,
+        160
+      ],
+      "id": "4ecb3d2f-0fcf-4b1c-ad5d-bd158c2c6e9a",
+      "name": "Switch",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        3712,
+        -192
+      ],
+      "id": "82c493fd-a275-4e77-ac7c-92cf0a5cef4b",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"tg_article\": \"California\",\n  \"imageURL\": \"https://upload.wikimedia.org/wikipedia/commons/0/01/California_State_Capitol_building.jpg\"\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3968,
+        -240
+      ],
+      "id": "9d662766-4719-4293-a92a-2baca0fe310d",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4112,
+        -112
+      ],
+      "id": "dce0eece-2cb7-4399-9665-79fdb1474d4d",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Article }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "перепиши статтю яку  тобі написав Користувач для публіакації в Telegram з урахуванням обмжень даного месенджера, згенеруй зображення використовуючи інстурмент \"get_image1\", відповідь надай у вигляді JSON із переписнаою статтею згідно шаблону між тегами <ANSWER>\n\n\n\n<ANSWER>\n{\n  \"tg_article\": \"(тут напиши статтю в телеграм на 900 символів)\",\n  \"imageURL\": \"тут дай посилання на зображення\"\n}\n\n</ANSWER>\n\nОнови рядок в Google Sheets з статтею і url зображення після їх генерації використовуючи інстрмует \"update_row\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        3728,
+        -432
+      ],
+      "id": "9ea318d6-0b6a-4b98-847d-2e6d73c5745c",
+      "name": "TG AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "-1002946983842",
+        "file": "={{ $json.output.imageURL }}",
+        "additionalFields": {
+          "caption": "={{ $json.output.tg_article }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4288,
+        -432
+      ],
+      "id": "eab50d84-cb23-41df-a62d-38d2a3f5b194",
+      "name": "Send a photo message",
+      "webhookId": "d397f787-e0b8-43c6-9aac-394823f221be",
+      "credentials": {
+        "telegramApi": {
+          "id": "8tQOj63RQY5FiGG0",
+          "name": "Content Maker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "запускай цей ШІ агент коли необхідно згенерувтаи зображення",
+        "workflowId": {
+          "__rl": true,
+          "value": "OcsQgoqyxUEBVb6I",
+          "mode": "list",
+          "cachedResultName": "get_image1"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "prompt": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('prompt', `промпт для генерації зображення англійською мовою`, 'string') }}"
+          },
+          "matchingColumns": [
+            "prompt"
+          ],
+          "schema": [
+            {
+              "id": "prompt",
+              "displayName": "prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        3888,
+        -64
+      ],
+      "id": "ec981825-a49e-445f-9483-b31a865dffef",
+      "name": "get_image1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso",
+          "mode": "list",
+          "cachedResultName": "Articles",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YdpBVPFgWE2bHo6xwFChXLYkzPm6vrA4VpZTGp6Bnso/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Telegram A": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Telegram_A', `тут напиши статтю в телеграм на 900 символів`, 'string') }}",
+            "Telegram Image": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Telegram_Image', `тут дай посилання на зображення`, 'string') }}",
+            "Prompt": "={{ $('Get row(s) in sheet1').item.json.Prompt }}",
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "Prompt"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Article",
+              "displayName": "Article",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Url image",
+              "displayName": "Url image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Url audio",
+              "displayName": "Url audio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telegram A",
+              "displayName": "Telegram A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram A",
+              "displayName": "Instagram A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Facebook A",
+              "displayName": "Facebook A",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telegram Image",
+              "displayName": "Telegram Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Image",
+              "displayName": "Instagram Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Facebook Image",
+              "displayName": "Facebook Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        3760,
+        -64
+      ],
+      "id": "f379b628-d919-4bb8-826a-8c74722e251a",
+      "name": "update_row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRtMjchtm5MdntZ5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_articles": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_image": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_podcast": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "TG AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        []
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "TG AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "TG AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TG AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a photo message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_image1": {
+      "ai_tool": [
+        [
+          {
+            "node": "TG AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update_row": {
+      "ai_tool": [
+        [
+          {
+            "node": "TG AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c174e8cf-24ba-4c77-9043-2495043bbbee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e4ad9d50485b4ab8320a3223b6b7282f65fdd7b9f19f2d3a6f57b260394a6c03"
+  },
+  "id": "91SJ1F3VzBSgV7nO",
+  "tags": []
+}

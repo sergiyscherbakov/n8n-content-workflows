@@ -1,0 +1,139 @@
+{
+  "name": "get_podcast",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "podcast_text"
+            }
+          ]
+        }
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        272,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "input": "={{ JSON.stringify($json.podcast_text) }}",
+        "options": {
+          "response_format": "mp3"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        528,
+        352
+      ],
+      "id": "8fc363fd-5315-490d-ae1a-454d7016140d",
+      "name": "Generate audio",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "4f453134-eb4f-485f-9505-5b37dec2d879"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        240,
+        528
+      ],
+      "id": "7f9b57e1-2ac9-4871-a8b0-b49121be0020",
+      "name": "MCP Server Trigger",
+      "webhookId": "4f453134-eb4f-485f-9505-5b37dec2d879"
+    },
+    {
+      "parameters": {
+        "description": "Викликай цей інструмент у випадку коли треба створити подкаст. get_podcast",
+        "workflowId": {
+          "__rl": true,
+          "value": "7ctY5QVxUkgc86Xm",
+          "mode": "list",
+          "cachedResultName": "get_podcast"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "podcast_text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('podcast_text', `надай весь текст на основі якого треба стоврити подкаст`, 'string') }}"
+          },
+          "matchingColumns": [
+            "podcast_text"
+          ],
+          "schema": [
+            {
+              "id": "podcast_text",
+              "displayName": "podcast_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        736
+      ],
+      "id": "e6a063c0-b052-4252-8a07-67f77fecbe6d",
+      "name": "get_podcast"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Generate audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_podcast": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5fd11eb7-56c7-4864-a9c3-f2002166985c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e4ad9d50485b4ab8320a3223b6b7282f65fdd7b9f19f2d3a6f57b260394a6c03"
+  },
+  "id": "7ctY5QVxUkgc86Xm",
+  "tags": []
+}

@@ -1,0 +1,163 @@
+{
+  "name": "get_image",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "0cb4ca2b-a608-4ef8-a19a-231e161a5f90"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "63b21a3a-6b73-40d3-8c9f-52ec6b8985ad",
+      "name": "MCP Server Trigger",
+      "webhookId": "0cb4ca2b-a608-4ef8-a19a-231e161a5f90",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "description": "Використовуй цей інструмент у випдку коли необхідно згенерувати зображення. get_image",
+        "workflowId": {
+          "__rl": true,
+          "value": "JAu0WFoh3QJEJnTP",
+          "mode": "list",
+          "cachedResultName": "get_image"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "prompt": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('prompt', `надай тільки промпт для генерації зображення ангілйською мовою`, 'string') }}"
+          },
+          "matchingColumns": [
+            "prompt"
+          ],
+          "schema": [
+            {
+              "id": "prompt",
+              "displayName": "prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        192
+      ],
+      "id": "b597ed41-b3d0-4f90-b73e-5a36e2419780",
+      "name": "get_image"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "prompt"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -16,
+        -288
+      ],
+      "id": "fb4480a7-c989-4d92-8184-c6a45f9a2555",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "={{JSON.stringify($json.prompt)}}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        192,
+        -288
+      ],
+      "id": "314d2210-bd54-407b-baa4-a003320647e5",
+      "name": "Generate an image",
+      "credentials": {
+        "openAiApi": {
+          "id": "r1mXL5JVPJilJ6rh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -288
+      ],
+      "id": "643c0eb6-a41c-4892-ae16-0a820277b82e",
+      "name": "Extract from File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "get_image": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a99f7dc8-bc42-46db-8800-60b889a3fc9d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e4ad9d50485b4ab8320a3223b6b7282f65fdd7b9f19f2d3a6f57b260394a6c03"
+  },
+  "id": "JAu0WFoh3QJEJnTP",
+  "tags": []
+}
